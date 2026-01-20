@@ -130,15 +130,19 @@ If the token is missing or invalid, the API will return:
 ## API Routes
 Wallet Routes
 - POST    /api/wallet
-- GET     /api/wallet/summary/{user}
+- GET     /api/wallet/summary/{userId}
 - POST    /api/wallet/fund
 - POST    /api/wallet/withdraw
-- DELETE  /api/wallet/{wallet}
+- DELETE  /api/wallet/{walletId}
 
 Transfer Routes
 - POST    /api/transfer
 - GET     /api/transfer/{reference}
-- GET     /api/wallet/{wallet}/transfers
+- GET     /api/wallet/{walletId}/transfers
+
+User Routes
+- Get     /api/users
+- Get     /api/users/{userId}
 
 ## Postman Collection
 
