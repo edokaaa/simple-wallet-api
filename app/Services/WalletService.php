@@ -30,14 +30,8 @@ class WalletService
         return $this->walletRepo->create($userId);
     }
 
-    public function getWalletSummary(int $userId)
+    public function getWalletSummary(Wallet $wallet)
     {
-        $wallet = $this->walletRepo->findByUserId($userId);
-
-        if (!$wallet) {
-            throw new Exception("Wallet not found for user");
-        }
-
         return $this->transactionRepo->getWalletTotals($wallet->id);
     }
 

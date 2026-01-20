@@ -52,4 +52,7 @@ class WalletRepository
     {
         $wallet->delete();
     }
+
+    public function getLedgerBalance(Wallet $wallet)
+    {}
 }

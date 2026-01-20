@@ -42,10 +42,10 @@ class WalletController extends Controller
     /**
      * Get wallet summary
      */
-    public function summary(User $user): JsonResponse
+    public function summary(Wallet $wallet): JsonResponse
     {
         try {
-            $summary = $this->walletService->getWalletSummary($user->id);
+            $summary = $this->walletService->getWalletSummary($wallet);
 
             return response()->json([
                 'success' => true,
