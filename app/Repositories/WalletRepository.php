@@ -2,6 +2,8 @@
 
 namespace App\Repositories;
 
+use App\Enums\TransactionTypes;
+use App\Enums\TransferStatus;
 use App\Models\Wallet;
 
 class WalletRepository
@@ -54,5 +56,18 @@ class WalletRepository
     }
 
     public function getLedgerBalance(Wallet $wallet)
-    {}
+    {
+        $totals = $wallet->transactions()
+            ->where('status', TransferStatus::SUCCESS)
+            ->selectRaw("
+                COALESCE(SUM(CASE WHEN type = ? THEN amount ELSE 0 END), 0) AS total_credit,
+                COALESCE(SUM(CASE WHEN type = ? THEN amount ELSE 0 END), 0) AS total_debit
+            ", [
+                TransactionTypes::CREDIT,
+                TransactionTypes::DEBIT,
+            ])
+            ->first();
+
+        return (float) $totals->total_credit - (float) $totals->total_debit;
+    }
 }

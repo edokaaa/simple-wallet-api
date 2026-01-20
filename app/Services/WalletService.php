@@ -60,8 +60,10 @@ class WalletService
         return DB::transaction(function () use ($walletId, $amount, $description) {
             $wallet = $this->walletRepo->findByIdForUpdate($walletId);
 
-            if ($wallet->balance < $amount) {
-                throw new Exception('Insufficient wallet balance');
+            $walletBalance = $this->walletRepo->getLedgerBalance($wallet);
+
+            if ($walletBalance < $amount) {
+                throw new Exception('Insufficient balance for transfer');
             }
 
             $wallet->decrement('balance', $amount);
@@ -79,7 +81,9 @@ class WalletService
 
     public function deleteWallet(Wallet $wallet): void
     {
-        if ($wallet->balance > 0) {
+        $walletBalance = $this->walletRepo->getLedgerBalance($wallet);
+
+        if ($walletBalance > 0) {
             throw new Exception('Wallet balance must be zero before deletion');
         }
 

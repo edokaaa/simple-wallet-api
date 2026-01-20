@@ -28,7 +28,7 @@ class TransferService
         $this->transferRepo = $transferRepo;
     }
 
-public function initiateTransfer(
+    public function initiateTransfer(
         int $senderWalletId,
         int $receiverWalletId,
         float $amount,
@@ -44,7 +44,9 @@ public function initiateTransfer(
 
             $receiverWallet = $this->walletRepo->findByIdForUpdate($receiverWalletId);
 
-            if ($senderWallet->balance < $amount) {
+            $senderWalletBalance = $this->walletRepo->getLedgerBalance($senderWallet);
+
+            if ($senderWalletBalance < $amount) {
                 throw new Exception('Insufficient balance for transfer');
             }
 
