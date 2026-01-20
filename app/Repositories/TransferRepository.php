@@ -23,7 +23,7 @@ public function create(array $data): Transfer
     public function findByReference(string $reference): Transfer
     {
         return Transfer::where('reference', $reference)
-            ->with(['senderWallet.user', 'receiverWallet.user'])
+            ->with(['sender', 'receiver'])
             ->firstOrFail();
     }
 
