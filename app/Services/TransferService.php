@@ -48,8 +48,6 @@ public function initiateTransfer(
                 throw new Exception('Insufficient balance for transfer');
             }
 
-            $reference = Str::uuid();
-
             // Debit sender
             $this->walletRepo->decrementBalance($senderWallet, $amount);
 
@@ -58,7 +56,7 @@ public function initiateTransfer(
                 'wallet_id' => $senderWallet->id,
                 'type' => TransactionTypes::TRANSFER_OUT,
                 'amount' => $amount,
-                'reference' => $reference,
+                'reference' => Str::uuid(),
                 'description' => $description ?? 'Transfer to wallet #' . $receiverWallet->id,
                 'status' => TransferStatus::SUCCESS,
 
@@ -72,16 +70,16 @@ public function initiateTransfer(
                 'wallet_id' => $receiverWallet->id,
                 'type' => TransactionTypes::TRANSFER_IN,
                 'amount' => $amount,
-                'reference' => $reference,
+                'reference' => Str::uuid(),
                 'description' => $description ?? 'Transfer from wallet #' . $senderWallet->id,
                 'status' => TransferStatus::SUCCESS,
             ]);
 
-            return Transfer::create([
+            return $this->transferRepo->create([
                 'sender_wallet_id' => $senderWallet->id,
                 'receiver_wallet_id' => $receiverWallet->id,
                 'amount' => $amount,
-                'reference' => $reference,
+                'reference' => Str::uuid(),
                 'status' => TransferStatus::SUCCESS,
             ]);
         });
