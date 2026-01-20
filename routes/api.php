@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\TransferController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\WalletController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -19,5 +20,8 @@ Route::middleware('token')->group(function () {
     Route::post('/transfer', [TransferController::class, 'transfer']);
     Route::get('/transfer/{reference}', [TransferController::class, 'show']);
     Route::get('/wallet/{wallet}/transfers', [TransferController::class, 'walletTransfers']);
+
+    Route::get('/users', [UserController::class, 'getAllUsers']);
+    Route::get('/users/{user}', [UserController::class, 'getUser']);
 });
 
